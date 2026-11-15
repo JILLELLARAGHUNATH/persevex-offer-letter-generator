@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="100%" height="100%">
+  <defs>
+    <linearGradient id="infoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="220" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <text x="450" y="36" font-family="sans-serif" font-size="16" font-weight="800" fill="#0f172a" text-anchor="middle">
+    END-TO-END DOCUMENT AUTOMATION INFOGRAPHIC
+  </text>
+  <text x="450" y="56" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle">
+    From admin data entry to verified student delivery and public verification
+  </text>
+
+  <!-- Flow Track Line -->
+  <line x1="90" y1="125" x2="810" y2="125" stroke="url(#infoGrad)" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Node 1: Entry -->
+  <g transform="translate(90, 125)">
+    <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#0284c7" stroke-width="4" />
+    <text x="0" y="6" font-size="14" text-anchor="middle">✍️</text>
+    <text x="0" y="38" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Data Entry</text>
+    <text x="0" y="52" font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Single / Excel</text>
+  </g>
+
+  <!-- Node 2: Validation -->
+  <g transform="translate(270, 125)">
+    <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#2563eb" stroke-width="4" />
+    <text x="0" y="6" font-size="14" text-anchor="middle">🔍</text>
+    <text x="0" y="38" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Validation</text>
+    <text x="0" y="52" font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Duplicate Check</text>
+  </g>
+
+  <!-- Node 3: PDF Engine -->
+  <g transform="translate(450, 125)">
+    <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#3b82f6" stroke-width="4" />
+    <text x="0" y="6" font-size="14" text-anchor="middle">⚡</text>
+    <text x="0" y="38" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">PDF Engine</text>
+    <text x="0" y="52" font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="middle">PyMuPDF Overlay</text>
+  </g>
+
+  <!-- Node 4: Dispatch -->
+  <g transform="translate(630, 125)">
+    <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#6366f1" stroke-width="4" />
+    <text x="0" y="6" font-size="14" text-anchor="middle">📬</text>
+    <text x="0" y="38" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Email Delivery</text>
+    <text x="0" y="52" font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="middle">SMTP + IMAP</text>
+  </g>
+
+  <!-- Node 5: Verification -->
+  <g transform="translate(810, 125)">
+    <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#7c3aed" stroke-width="4" />
+    <text x="0" y="6" font-size="14" text-anchor="middle">🛡️</text>
+    <text x="0" y="38" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Public QR</text>
+    <text x="0" y="52" font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Verification</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="100%" height="100%">
+  <rect width="800" height="280" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <text x="40" y="42" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f2b59">Tamper-Proof QR Certificate Verification Lifecycle</text>
+  <text x="40" y="62" font-family="sans-serif" font-size="12" fill="#64748b">Cryptographically unique certificate identifiers resolving to a public portal</text>
+
+  <!-- Stage 1: Issuance & ID Stamp -->
+  <g transform="translate(40, 90)">
+    <rect width="210" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="210" height="4" fill="#7c3aed" />
+    <text x="16" y="28" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">1. Generation &amp; ID Stamping</text>
+    <text x="16" y="52" font-family="sans-serif" font-size="11" fill="#475569">• Dynamic Certificate ID:</text>
+    <rect x="16" y="58" width="178" height="22" rx="4" fill="#ede9fe" />
+    <text x="22" y="73" font-family="monospace" font-size="10" font-weight="bold" fill="#6d28d9">PXL-CERT-2026-A1B2C3</text>
+    <text x="16" y="100" font-family="sans-serif" font-size="11" fill="#475569">• QR Embedded into PDF</text>
+    <text x="16" y="120" font-family="sans-serif" font-size="11" fill="#475569">• Auto-logged in Supabase</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 265 165 L 295 165 M 285 157 L 295 165 L 285 173" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Stage 2: Employer / Verifier Scan -->
+  <g transform="translate(310, 90)">
+    <rect width="200" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="200" height="4" fill="#2563eb" />
+    <text x="16" y="28" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">2. QR Scan &amp; Resolution</text>
+    <text x="16" y="52" font-family="sans-serif" font-size="11" fill="#475569">• Smartphone camera or</text>
+    <text x="16" y="68" font-family="sans-serif" font-size="11" fill="#475569">  direct web link</text>
+    <rect x="16" y="76" width="168" height="22" rx="4" fill="#eff6ff" />
+    <text x="22" y="91" font-family="monospace" font-size="10" font-weight="bold" fill="#1d4ed8">/verify/PXL-CERT-...</text>
+    <text x="16" y="118" font-family="sans-serif" font-size="11" fill="#475569">• Zero login required</text>
+    <text x="16" y="134" font-family="sans-serif" font-size="11" fill="#475569">• Rate-limiting protected</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 525 165 L 555 165 M 545 157 L 555 165 L 545 173" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Stage 3: Public Portal Validation -->
+  <g transform="translate(570, 90)">
+    <rect width="190" height="150" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+    <rect x="0" y="0" width="190" height="4" fill="#10b981" />
+    <text x="14" y="28" font-family="sans-serif" font-size="12" font-weight="bold" fill="#065f46">3. Official Verification</text>
+    <rect x="14" y="42" width="105" height="20" rx="10" fill="#d1fae5" />
+    <text x="22" y="56" font-family="sans-serif" font-size="10" font-weight="bold" fill="#065f46">✔ VERIFIED ACTIVE</text>
+    <text x="14" y="78" font-family="sans-serif" font-size="11" fill="#047857">• Student Name &amp; Track</text>
+    <text x="14" y="96" font-family="sans-serif" font-size="11" fill="#047857">• Validated Issue Date</text>
+    <text x="14" y="114" font-family="sans-serif" font-size="11" fill="#047857">• In-Browser PDF Preview</text>
+    <text x="14" y="132" font-family="sans-serif" font-size="11" fill="#047857">• Verified PDF Download</text>
+  </g>
+</svg>

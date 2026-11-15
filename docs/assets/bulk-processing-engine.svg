@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="100%" height="100%">
+  <rect width="800" height="280" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <text x="40" y="42" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f2b59">High-Performance Asynchronous Bulk Processing Engine</text>
+  <text x="40" y="62" font-family="sans-serif" font-size="12" fill="#64748b">Cooperative batch execution with pre-flight validation and duplicate isolation</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(40, 90)">
+    <rect width="160" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="160" height="4" fill="#059669" />
+    <text x="14" y="28" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">1. Upload &amp; Ingestion</text>
+    <text x="14" y="52" font-family="sans-serif" font-size="11" fill="#475569">• .xlsx, .xls, .csv</text>
+    <text x="14" y="72" font-family="sans-serif" font-size="11" fill="#475569">• Case-Insensitive</text>
+    <text x="14" y="88" font-family="sans-serif" font-size="11" fill="#475569">  Column Mapping</text>
+    <text x="14" y="108" font-family="sans-serif" font-size="11" fill="#475569">• OpenPyXL &amp; XLRD</text>
+    <text x="14" y="128" font-family="sans-serif" font-size="11" fill="#059669">• Sample Template</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 215 165 L 240 165 M 232 157 L 240 165 L 232 173" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Step 2 -->
+  <g transform="translate(255, 90)">
+    <rect width="160" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="160" height="4" fill="#d97706" />
+    <text x="14" y="28" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">2. Pre-Flight Check</text>
+    <text x="14" y="52" font-family="sans-serif" font-size="11" fill="#475569">• Row Validation</text>
+    <text x="14" y="72" font-family="sans-serif" font-size="11" fill="#475569">• Duplicate Flagging</text>
+    <text x="14" y="92" font-family="sans-serif" font-size="11" fill="#475569">• Invalid Rows Isolated</text>
+    <text x="14" y="112" font-family="sans-serif" font-size="11" fill="#475569">• Choice:</text>
+    <text x="14" y="128" font-family="sans-serif" font-size="10" font-weight="bold" fill="#d97706">Send New / Send All</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 430 165 L 455 165 M 447 157 L 455 165 L 447 173" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Step 3 -->
+  <g transform="translate(470, 90)">
+    <rect width="155" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="155" height="4" fill="#2563eb" />
+    <text x="14" y="28" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">3. BulkJobManager</text>
+    <text x="14" y="52" font-family="sans-serif" font-size="11" fill="#475569">• In-Memory State</text>
+    <text x="14" y="72" font-family="sans-serif" font-size="11" fill="#475569">• Progress Polling</text>
+    <text x="14" y="92" font-family="sans-serif" font-size="11" fill="#475569">• Non-blocking API</text>
+    <text x="14" y="112" font-family="sans-serif" font-size="11" fill="#dc2626">• Safe Mid-Flight</text>
+    <text x="14" y="128" font-family="sans-serif" font-size="10" font-weight="bold" fill="#dc2626">Cancellation Support</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 640 165 L 665 165 M 657 157 L 665 165 L 657 173" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Step 4 -->
+  <g transform="translate(680, 90)">
+    <rect width="90" height="150" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+    <rect x="0" y="0" width="90" height="4" fill="#10b981" />
+    <text x="10" y="28" font-family="sans-serif" font-size="11" font-weight="bold" fill="#065f46">4. Result</text>
+    <text x="10" y="52" font-family="sans-serif" font-size="10" fill="#047857">• Dispatched</text>
+    <text x="10" y="72" font-family="sans-serif" font-size="10" fill="#047857">• Logged</text>
+    <text x="10" y="92" font-family="sans-serif" font-size="10" fill="#047857">• Synchronized</text>
+    <text x="10" y="112" font-family="sans-serif" font-size="10" fill="#047857">• Summary</text>
+  </g>
+</svg>

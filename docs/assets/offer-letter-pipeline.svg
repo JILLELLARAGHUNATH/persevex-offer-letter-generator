@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="olGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="280" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <text x="40" y="42" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f2b59">Internship &amp; Ambassador Offer Letter Pipeline</text>
+  <text x="40" y="62" font-family="sans-serif" font-size="12" fill="#64748b">Dynamic overlay on master PDF templates using PyMuPDF</text>
+
+  <!-- Step 1: Input -->
+  <g transform="translate(40, 90)">
+    <rect width="150" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="150" height="4" fill="#3b82f6" />
+    <text x="15" y="30" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">1. Details Entry</text>
+    <text x="15" y="55" font-family="sans-serif" font-size="11" fill="#475569">• Candidate Name</text>
+    <text x="15" y="75" font-family="sans-serif" font-size="11" fill="#475569">• Email &amp; Domain</text>
+    <text x="15" y="95" font-family="sans-serif" font-size="11" fill="#475569">• Duration: 2-6 mo</text>
+    <text x="15" y="115" font-family="sans-serif" font-size="11" fill="#059669">• Stipend: 10k-18k</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M 205 162 L 235 162 M 225 154 L 235 162 L 225 170" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Step 2: Overlay Engine -->
+  <g transform="translate(250, 90)">
+    <rect width="150" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="150" height="4" fill="#2563eb" />
+    <text x="15" y="30" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">2. PyMuPDF</text>
+    <text x="15" y="55" font-family="sans-serif" font-size="11" fill="#475569">• Template Stream</text>
+    <text x="15" y="75" font-family="sans-serif" font-size="11" fill="#475569">• Glyph Redactions</text>
+    <text x="15" y="95" font-family="sans-serif" font-size="11" fill="#475569">• OpenSans Injection</text>
+    <text x="15" y="115" font-family="sans-serif" font-size="11" fill="#475569">• Hour Computations</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M 415 162 L 445 162 M 435 154 L 445 162 L 435 170" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Step 3: Live Preview -->
+  <g transform="translate(460, 90)">
+    <rect width="140" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect x="0" y="0" width="140" height="4" fill="#06b6d4" />
+    <text x="15" y="30" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">3. Live Preview</text>
+    <text x="15" y="55" font-family="sans-serif" font-size="11" fill="#475569">• Canvas Render</text>
+    <text x="15" y="75" font-family="sans-serif" font-size="11" fill="#475569">• Side-by-Side UI</text>
+    <text x="15" y="95" font-family="sans-serif" font-size="11" fill="#475569">• Zoom &amp; Inspect</text>
+    <text x="15" y="115" font-family="sans-serif" font-size="11" fill="#475569">• Zero Delay</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <path d="M 615 162 L 645 162 M 635 154 L 645 162 L 635 170" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- Step 4: Dispatch & Record -->
+  <g transform="translate(660, 90)">
+    <rect width="115" height="145" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+    <rect x="0" y="0" width="115" height="4" fill="#10b981" />
+    <text x="12" y="30" font-family="sans-serif" font-size="12" font-weight="bold" fill="#065f46">4. Dispatch</text>
+    <text x="12" y="55" font-family="sans-serif" font-size="11" fill="#047857">• SMTP SSL</text>
+    <text x="12" y="75" font-family="sans-serif" font-size="11" fill="#047857">• IMAP Copy</text>
+    <text x="12" y="95" font-family="sans-serif" font-size="11" fill="#047857">• Status: SENT</text>
+    <text x="12" y="115" font-family="sans-serif" font-size="11" fill="#047857">• Audit Log</text>
+  </g>
+</svg>

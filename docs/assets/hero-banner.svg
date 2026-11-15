@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b192c" />
+      <stop offset="50%" stop-color="#0f2b59" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="cyanAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="purpleAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="goldBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="420" rx="16" fill="url(#heroBg)" />
+
+  <!-- Subtle Ambient Glows -->
+  <circle cx="200" cy="80" r="180" fill="#3b82f6" opacity="0.12" filter="url(#softGlow)" />
+  <circle cx="1000" cy="300" r="220" fill="#06b6d4" opacity="0.1" filter="url(#softGlow)" />
+  <circle cx="650" cy="180" r="140" fill="#8b5cf6" opacity="0.08" filter="url(#softGlow)" />
+
+  <!-- Grid Tech Lines -->
+  <g opacity="0.05" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="70" x2="1200" y2="70" />
+    <line x1="0" y1="140" x2="1200" y2="140" />
+    <line x1="0" y1="210" x2="1200" y2="210" />
+    <line x1="0" y1="280" x2="1200" y2="280" />
+    <line x1="0" y1="350" x2="1200" y2="350" />
+    <line x1="150" y1="0" x2="150" y2="420" />
+    <line x1="300" y1="0" x2="300" y2="420" />
+    <line x1="450" y1="0" x2="450" y2="420" />
+    <line x1="600" y1="0" x2="600" y2="420" />
+    <line x1="750" y1="0" x2="750" y2="420" />
+    <line x1="900" y1="0" x2="900" y2="420" />
+    <line x1="1050" y1="0" x2="1050" y2="420" />
+  </g>
+
+  <!-- Left Content: Branding, Tagline, Value Pillars -->
+  <g transform="translate(80, 75)">
+    <!-- Pill Badge -->
+    <rect x="0" y="0" width="235" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1" opacity="0.9" />
+    <circle cx="16" cy="16" r="5" fill="#10b981" />
+    <text x="28" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#38bdf8" letter-spacing="0.5">ENTERPRISE AUTOMATION</text>
+
+    <!-- Title -->
+    <text x="0" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="800" fill="#ffffff" letter-spacing="-0.5">
+      Persevex Offer Letter
+    </text>
+    <text x="0" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="url(#cyanAccent)" letter-spacing="-0.5">
+      &amp; Certificate Generator
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" width="500">
+      Production-grade document overlay engine with instant live preview,
+    </text>
+    <text x="0" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#94a3b8">
+      cryptographic QR verification, and automated batch delivery.
+    </text>
+
+    <!-- Key Feature Badges -->
+    <g transform="translate(0, 225)">
+      <!-- Badge 1: 6 Workflows -->
+      <rect x="0" y="0" width="135" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="14" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#38bdf8">✦ 6 Workflows</text>
+
+      <!-- Badge 2: In-Memory PyMuPDF -->
+      <rect x="145" y="0" width="160" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="159" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#a78bfa">⚡ Fast PyMuPDF</text>
+
+      <!-- Badge 3: QR Verifiable -->
+      <rect x="315" y="0" width="155" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="329" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#34d399">🛡️ Public QR Portal</text>
+    </g>
+  </g>
+
+  <!-- Right Visual Art: Isometric Card Deck illustrating Generated Documents -->
+  <g transform="translate(730, 45)" filter="url(#dropShadow)">
+    <!-- Back Card: Course Certificate Preview -->
+    <g transform="translate(45, 10) rotate(8)">
+      <rect width="270" height="190" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="15" y="15" width="240" height="160" rx="6" fill="#0f172a" />
+      <rect x="30" y="32" width="120" height="10" rx="3" fill="#6366f1" opacity="0.8" />
+      <rect x="30" y="52" width="180" height="6" rx="2" fill="#475569" />
+      <rect x="30" y="65" width="150" height="6" rx="2" fill="#475569" />
+      <rect x="195" y="115" width="45" height="45" rx="4" fill="#334155" />
+    </g>
+
+    <!-- Middle Card: Internship Certificate with Gold Accent -->
+    <g transform="translate(20, 40) rotate(-4)">
+      <rect width="280" height="200" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+      <!-- Top banner on cert -->
+      <path d="M 0 10 Q 0 0 10 0 L 270 0 Q 280 0 280 10 L 280 32 L 0 32 Z" fill="#0f2b59" />
+      <circle cx="25" cy="16" r="6" fill="#38bdf8" />
+      <text x="40" y="20" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffffff">PERSEVEX CERTIFICATION</text>
+      <!-- Certificate Body -->
+      <rect x="30" y="52" width="140" height="12" rx="3" fill="#0f2b59" />
+      <rect x="30" y="74" width="220" height="6" rx="2" fill="#94a3b8" />
+      <rect x="30" y="86" width="190" height="6" rx="2" fill="#cbd5e1" />
+      <rect x="30" y="98" width="160" height="6" rx="2" fill="#cbd5e1" />
+      <!-- Gold Badge -->
+      <circle cx="55" cy="150" r="18" fill="url(#goldBadge)" />
+      <circle cx="55" cy="150" r="12" fill="#ffffff" opacity="0.3" />
+      <!-- QR code graphic -->
+      <g transform="translate(210, 125)">
+        <rect width="46" height="46" rx="4" fill="#0f172a" />
+        <rect x="5" y="5" width="12" height="12" fill="#ffffff" />
+        <rect x="7" y="7" width="8" height="8" fill="#0f172a" />
+        <rect x="29" y="5" width="12" height="12" fill="#ffffff" />
+        <rect x="31" y="7" width="8" height="8" fill="#0f172a" />
+        <rect x="5" y="29" width="12" height="12" fill="#ffffff" />
+        <rect x="7" y="31" width="8" height="8" fill="#0f172a" />
+        <rect x="22" y="22" width="6" height="6" fill="#38bdf8" />
+      </g>
+    </g>
+
+    <!-- Foreground Floating Card: Offer Letter Preview -->
+    <g transform="translate(-15, 110) rotate(2)">
+      <rect width="270" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+      <rect x="0" y="0" width="270" height="28" rx="10" fill="#f8fafc" />
+      <circle cx="16" cy="14" r="4" fill="#ef4444" />
+      <circle cx="28" cy="14" r="4" fill="#f59e0b" />
+      <circle cx="40" cy="14" r="4" fill="#10b981" />
+      <text x="60" y="18" font-family="sans-serif" font-size="9" fill="#64748b" font-weight="600">Internship_Offer_Letter.pdf</text>
+      <!-- Letter Body -->
+      <rect x="25" y="44" width="70" height="8" rx="2" fill="#0284c7" />
+      <rect x="25" y="60" width="220" height="6" rx="2" fill="#64748b" />
+      <rect x="25" y="72" width="200" height="6" rx="2" fill="#94a3b8" />
+      <rect x="25" y="84" width="210" height="6" rx="2" fill="#94a3b8" />
+      <rect x="25" y="96" width="150" height="6" rx="2" fill="#cbd5e1" />
+      <!-- Stipend Tag Pill -->
+      <rect x="25" y="116" width="115" height="22" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1" />
+      <text x="35" y="131" font-family="sans-serif" font-size="10" font-weight="bold" fill="#059669">Stipend: ₹15,000/mo</text>
+      <!-- Status pill -->
+      <g transform="translate(180, 150)">
+        <rect width="70" height="24" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+        <text x="14" y="16" font-family="sans-serif" font-size="10" font-weight="bold" fill="#2563eb">✔ SENT</text>
+      </g>
+    </g>
+  </g>
+</svg>
