@@ -266,6 +266,21 @@
                     </div>
                 </div>
 
+                <!-- OPTIONAL CA CERTIFICATE -->
+                <div class="form-group" style="margin-top: 14px;">
+                    <label for="alsoGenerateCACertificate" style="display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: fit-content; cursor: pointer;">
+                        <input
+                            id="alsoGenerateCACertificate"
+                            type="checkbox"
+                            style="width: 16px; height: 16px; margin: 0;"
+                        >
+                        <span>Also Generate CA Certificate</span>
+                    </label>
+                    <div class="hours-note" style="margin-top: 6px;">
+                        Sends the CA Certificate in a separate email using the same candidate details and Letter Date.
+                    </div>
+                </div>
+
                 <!-- GENERATE BUTTON -->
                 <button
                     class="generate"
@@ -475,6 +490,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nameInput = document.getElementById("student_name");
     const emailInput = document.getElementById("student_email");
     const dateInput = document.getElementById("issue_date");
+    const alsoGenerateCACertificate = document.getElementById("alsoGenerateCACertificate");
     const generateBtn = document.getElementById("generateBtn");
     const editBtn = document.getElementById("editBtn");
     const downloadBtn = document.getElementById("downloadBtn");
@@ -626,6 +642,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentFilename = "";
     let currentPayload = null;
+    let currentCACertificate = null;
+    let includeCACertificate = false;
 
     function showToast(text, type = "success") {
         const toast = document.createElement("div");
@@ -744,6 +762,8 @@ document.addEventListener("DOMContentLoaded", () => {
             student_email: student_email,
             date: date_val
         };
+        includeCACertificate = Boolean(alsoGenerateCACertificate?.checked);
+        currentCACertificate = null;
 
         // Loading state
         generateBtn.disabled = true;
@@ -769,6 +789,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             currentFilename = data.filename;
+
+            if (includeCACertificate) {
+                const certificateResponse = await fetch("/api/ca-certificate/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        participant_name: currentPayload.student_name,
+                        participant_email: currentPayload.student_email,
+                        program_date: currentPayload.date
+                    })
+                });
+                const certificateData = await certificateResponse.json();
+                if (!certificateResponse.ok || !certificateData.success) {
+                    throw new Error(certificateData.error || "CA Certificate generation failed.");
+                }
+                currentCACertificate = certificateData;
+            }
 
             // Set PDF Preview
             const previewUrl = data.url + "?t=" + Date.now();
@@ -837,8 +874,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const data = await res.json();
 
-            // PREVIOUSLY SENT (RESEND) CONFIRMATION CHECK
-            if (res.status === 409 && (data.duplicate || data.previously_sent)) {
+            // If the Offer Letter was already sent, do not resend it merely
+            // because the user selected the separate CA Certificate workflow.
+            // Continue directly to the Certificate email instead.
+            const offerLetterAlreadySent = res.status === 409 &&
+                (data.duplicate || data.previously_sent);
+
+            if (offerLetterAlreadySent && !includeCACertificate) {
                 sendBtn.disabled = false;
                 sendBtn.innerHTML = `
                     <svg class="btn-icon-svg send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -847,25 +889,81 @@ document.addEventListener("DOMContentLoaded", () => {
                     </svg>
                     <span>Send to Candidate</span>
                 `;
-
                 window.openCAResendModal(currentPayload.student_email);
                 return;
             }
 
-            if (!res.ok || !data.success) {
+            if (!offerLetterAlreadySent && (!res.ok || !data.success)) {
                 throw new Error(data.error || "Failed to send CA Offer Letter email.");
             }
 
-            setMessage("Email sent successfully.", "success");
-            showToast(`Offer letter successfully sent to ${currentPayload.student_email}!`, "success");
+            if (!offerLetterAlreadySent) {
+                setMessage("Email sent successfully.", "success");
+                showToast(`Offer letter successfully sent to ${currentPayload.student_email}!`, "success");
 
-            // Increment success count in UI with pulse
-            const successCountEl = document.getElementById("successCount");
-            if (successCountEl) {
-                successCountEl.textContent = (parseInt(successCountEl.textContent, 10) || 0) + 1;
-                successCountEl.classList.remove("count-pulse");
-                void successCountEl.offsetWidth;
-                successCountEl.classList.add("count-pulse");
+                // Increment success count only when this request actually sends the Offer Letter.
+                const successCountEl = document.getElementById("successCount");
+                if (successCountEl) {
+                    successCountEl.textContent = (parseInt(successCountEl.textContent, 10) || 0) + 1;
+                    successCountEl.classList.remove("count-pulse");
+                    void successCountEl.offsetWidth;
+                    successCountEl.classList.add("count-pulse");
+                }
+            }
+
+            if (includeCACertificate) {
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = `
+                    <span class="spinner" style="display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.8s linear infinite; margin-right:8px;"></span>
+                    <span>Sending CA Certificate...</span>
+                `;
+
+                let certificateMessage = "";
+                let certificateType = "success";
+                try {
+                    if (!currentCACertificate?.success) {
+                        throw new Error("The CA Certificate was not generated. Please regenerate both documents.");
+                    }
+                    const certificatePayload = {
+                        participant_name: currentPayload.student_name,
+                        participant_email: currentPayload.student_email,
+                        program_date: currentPayload.date,
+                        document_id: currentCACertificate.document_id
+                    };
+
+                    const certificateSendResponse = await fetch("/api/ca-certificate/send-email", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(certificatePayload)
+                    });
+                    const certificateSendResult = await certificateSendResponse.json();
+
+                    if (certificateSendResponse.status === 409) {
+                        certificateType = "warning";
+                        certificateMessage = certificateSendResult.previously_sent
+                            ? "The CA Offer Letter was sent. A CA Certificate was already sent to this email, so no duplicate certificate email was sent. Use the CA Certificate page if you need to resend it."
+                            : (certificateSendResult.message ||
+                                "The CA Offer Letter was sent, but the CA Certificate needs delivery-status review.");
+                    } else if (certificateSendResponse.status === 202) {
+                        certificateType = "warning";
+                        certificateMessage = certificateSendResult.error ||
+                            "The CA Offer Letter was sent. CA Certificate delivery is uncertain; reconcile before retrying.";
+                    } else if (!certificateSendResponse.ok || !certificateSendResult.success) {
+                        throw new Error(certificateSendResult.error || "CA Certificate email could not be sent.");
+                    } else {
+                        certificateMessage = certificateSendResult.warning
+                            ? "CA Offer Letter and CA Certificate emails were sent. " + certificateSendResult.warning
+                            : "CA Offer Letter and CA Certificate were sent in two separate emails.";
+                    }
+                } catch (certificateError) {
+                    certificateType = "warning";
+                    certificateMessage = "CA Offer Letter email was sent, but CA Certificate delivery failed: " +
+                        (certificateError.message || "Unknown error") +
+                        " Open the CA Certificate page to review or retry safely.";
+                }
+
+                setMessage(certificateMessage, certificateType);
+                showToast(certificateMessage, certificateType === "success" ? "success" : "info");
             }
         } catch (err) {
             console.error("Email send error:", err);

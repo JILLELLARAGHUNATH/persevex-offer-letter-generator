@@ -183,7 +183,7 @@
             <div class="card-header"><h2><svg class="type-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>Candidate Details</h2><span class="section-tag">CA Certificate</span></div>
             <form id="caCertForm" autocomplete="off">
                 <div class="form-group"><label for="participantName">Participant Name <span class="required-star">*</span></label><input id="participantName" type="text" required placeholder="e.g. Rkl Anurag" autocomplete="off"></div>
-                <div class="form-group"><label for="participantEmail">Email Address</label><input id="participantEmail" type="email" placeholder="e.g. participant@gmail.com" autocomplete="off"></div>
+                <div class="form-group"><label for="participantEmail">Email Address <span class="required-star">*</span></label><input id="participantEmail" type="email" required placeholder="e.g. participant@gmail.com" autocomplete="off"></div>
                 <div class="form-group"><label for="programDate">Program Date <span class="required-star">*</span></label><input id="programDate" type="date" value="{{ today_iso }}" required><div class="hours-note">Defaults to today's date ({{ today_formatted }}).</div></div>
                 <button class="generate-btn" type="submit" id="generateBtn"><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg><span>Generate CA Certificate</span></button>
             </form>

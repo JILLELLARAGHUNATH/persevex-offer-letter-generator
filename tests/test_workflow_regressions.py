@@ -6246,3 +6246,32 @@ class CourseCertificateBulkWorkflowTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class CombinedCACertificateWorkflowTests(unittest.TestCase):
+    def test_ca_letter_page_exposes_opt_in_and_reuses_letter_date(self):
+        client = application.app.test_client()
+        with client.session_transaction() as session:
+            session["authenticated"] = True
+        with patch.object(repository, "get_unified_history", return_value=history_result()):
+            response = client.get("/campus-ambassador/single")
+        self.assertEqual(response.status_code, 200)
+        html = response.get_data(as_text=True)
+        self.assertIn('id="alsoGenerateCACertificate"', html)
+        self.assertIn("Also Generate CA Certificate", html)
+        self.assertIn("includeCACertificate = Boolean(alsoGenerateCACertificate?.checked)", html)
+        self.assertNotIn("also_generate_ca_certificate", html)
+        self.assertIn("program_date: currentPayload.date", html)
+        self.assertIn('fetch("/api/ca-certificate/send-email"', html)
+        self.assertIn("const offerLetterAlreadySent = res.status === 409", html)
+        self.assertIn("if (offerLetterAlreadySent && !includeCACertificate)", html)
+        self.assertIn("if (!offerLetterAlreadySent && (!res.ok || !data.success))", html)
+
+    def test_standalone_ca_certificate_email_field_is_required(self):
+        client = application.app.test_client()
+        with client.session_transaction() as session:
+            session["authenticated"] = True
+        with patch.object(repository, "get_unified_history", return_value=history_result()):
+            response = client.get("/ca-certificate")
+        self.assertEqual(response.status_code, 200)
+        html = response.get_data(as_text=True)
+        self.assertIn('id="participantEmail" type="email" required', html)
