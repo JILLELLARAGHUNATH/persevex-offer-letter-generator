@@ -339,15 +339,22 @@ def extract_font(
 # ============================================================
 
 def find_rupee_font():
+    """Find a bundled or system font that contains the Indian rupee glyph."""
+    bundled_fonts = Path(__file__).resolve().parent / "static" / "fonts"
+    for filename in ("NotoSans-Regular.ttf", "OpenSans-Regular.ttf"):
+        font_path = bundled_fonts / filename
+        if not font_path.is_file():
+            continue
+        try:
+            if pymupdf.Font(fontfile=str(font_path)).has_glyph(0x20B9):
+                return str(font_path)
+        except Exception:
+            continue
 
-    windows_fonts = Path(
-        r"C:\Windows\Fonts"
-    )
-
+    windows_fonts = Path(r"C:\Windows\Fonts")
     if not windows_fonts.exists():
-
         raise RuntimeError(
-            "Windows Fonts directory was not found."
+            "No bundled font supporting the Indian rupee symbol was found."
         )
 
     # --------------------------------------------------------
@@ -510,6 +517,196 @@ def get_text_lines(page):
             })
 
     return result
+
+
+def insert_rupee_glyph_image(page, font_file, fontsize, paragraph_rect):
+    """Render ₹ as a transparent glyph image because PyMuPDF's simple text
+    insertion maps this Unicode character to '?' even with a Unicode TTF.
+    """
+    from io import BytesIO
+    from PIL import Image, ImageDraw, ImageFont
+
+    amount_word = next(
+        (
+            word for word in page.get_text("words")
+            if word[4] in ("?", "??")
+            and paragraph_rect.y0 <= word[1] <= paragraph_rect.y1
+            and any(
+                abs(other[1] - word[1]) <= 1.5
+                and re.fullmatch(r"[\d,]+\.?", str(other[4]))
+                for other in page.get_text("words")
+            )
+        ),
+        None,
+    )
+    if amount_word is None:
+        raise ValueError("Could not locate the rupee placeholder beside the stipend amount.")
+
+    x0, y0, x1, y1 = amount_word[:4]
+    scale = 4
+    pil_font = ImageFont.truetype(font_file, max(1, round(fontsize * scale)))
+    glyph_bbox = pil_font.getbbox("₹")
+    glyph_width = max(1, glyph_bbox[2] - glyph_bbox[0])
+    glyph_height = max(1, glyph_bbox[3] - glyph_bbox[1])
+    glyph = Image.new("RGBA", (glyph_width + 4, glyph_height + 4), (255, 255, 255, 0))
+    draw = ImageDraw.Draw(glyph)
+    draw.text((2 - glyph_bbox[0], 2 - glyph_bbox[1]), "₹", font=pil_font, fill=(0, 0, 0, 255))
+    buffer = BytesIO()
+    glyph.save(buffer, format="PNG")
+
+    placeholder_rect = pymupdf.Rect(x0 - 0.3, y0, x1 + 0.3, y1)
+    page.draw_rect(placeholder_rect, color=None, fill=(1, 1, 1), overlay=True)
+    page.insert_image(placeholder_rect, stream=buffer.getvalue(), overlay=True)
+
+
+def replace_lines_with_justified_textbox(
+    page, lines, font_file, label, bottom_limit=None, rupee_font_file=None
+):
+    """Redraw one existing Without Hours paragraph with justified alignment."""
+    if len(lines) < 2:
+        return
+
+    # A single visual line can be split into multiple PDF text blocks
+    # (for example, the ₹ glyph and stipend amount). Merge same-baseline
+    # fragments before rebuilding the paragraph.
+    visual_lines = []
+    for item in sorted(lines, key=lambda entry: (entry["bbox"].y0, entry["bbox"].x0)):
+        if visual_lines and abs(item["bbox"].y0 - visual_lines[-1]["bbox"].y0) <= 3.0:
+            current = visual_lines[-1]
+            if item["bbox"].x0 < current["bbox"].x0:
+                current["text"] = item["text"] + " " + current["text"]
+            else:
+                current["text"] += " " + item["text"]
+            current["bbox"] = current["bbox"] | item["bbox"]
+        else:
+            visual_lines.append({
+                **item,
+                "bbox": pymupdf.Rect(item["bbox"]),
+            })
+
+    lines = visual_lines
+    first = lines[0]
+    last = lines[-1]
+    original_size = float(first["size"])
+    color = rgb_from_pdf_color(first["color"])
+    paragraph_text = " ".join(
+        re.sub(r"\s+", " ", str(line["text"])).strip()
+        for line in lines
+    )
+    if label == "internship/stipend":
+        # The original template font maps the rupee glyph to '?'. Restore the
+        # actual Unicode currency character before inserting with Segoe UI.
+        paragraph_text = re.sub(r"\?\s*(?=\d)", "\u20B9", paragraph_text)
+
+    # Preserve the template's baseline spacing instead of forcing a new
+    # line-height when the paragraph is reflowed.
+    baseline_gaps = [
+        lines[index + 1]["origin"][1] - lines[index]["origin"][1]
+        for index in range(len(lines) - 1)
+        if lines[index + 1]["origin"][1] > lines[index]["origin"][1]
+    ]
+    lineheight = (
+        sum(baseline_gaps) / len(baseline_gaps) / original_size
+        if baseline_gaps else 1.25
+    )
+    lineheight = max(1.0, min(1.5, lineheight))
+    if label == "internship/stipend":
+        lineheight = min(lineheight, 1.42)
+
+    left = max(0, first["bbox"].x0 - 1)
+    right = page.rect.width - 24
+    top = first["bbox"].y0 - 1
+    bottom = (
+        max(last["bbox"].y1 + 2, bottom_limit)
+        if bottom_limit is not None
+        else last["bbox"].y1 + 8
+    )
+    paragraph_rect = pymupdf.Rect(left, top, right, bottom)
+
+    page.add_redact_annot(paragraph_rect, fill=(1, 1, 1))
+    page.apply_redactions()
+
+    paragraph_font = font_file
+    remaining = page.insert_textbox(
+        paragraph_rect,
+        paragraph_text,
+        fontfile=paragraph_font,
+        fontsize=original_size,
+        color=color,
+        align=pymupdf.TEXT_ALIGN_JUSTIFY,
+        lineheight=lineheight,
+        overlay=True,
+    )
+    if remaining < 0:
+        raise ValueError(
+            f"The {label} paragraph does not fit in its original space "
+            f"(remaining={remaining:.2f}, height={paragraph_rect.height:.2f}, "
+            f"lines={len(lines)}, lineheight={lineheight:.2f}) at the "
+            "template font size; no font reduction was applied."
+        )
+
+    if label == "internship/stipend" and rupee_font_file and "stipend up to" in paragraph_text.casefold():
+        insert_rupee_glyph_image(page, rupee_font_file, original_size, paragraph_rect)
+
+
+def justify_without_hours_body_paragraphs(page, font_file):
+    """Justify multi-line body paragraphs in the Without Hours letter only."""
+    lines = get_text_lines(page)
+
+    def locate(phrase):
+        for item in lines:
+            if phrase in normalize_text(item["text"]).lower():
+                return item
+        raise ValueError(f"Could not locate Without Hours paragraph anchor: {phrase}")
+
+    offer_start = locate("this letter is to confirm that")
+    duration_start = locate("the total duration of the program is")
+    internship_start = locate("this internship includes meaningful tasks")
+    date_start = locate("the duration of the internship program ranges from")
+    date_end = locate("until the student completes the required number of internship hours")
+
+    def between(start, end):
+        return [
+            item for item in lines
+            if item["bbox"].y0 >= start["bbox"].y0 - 1
+            and item["bbox"].y1 <= end["bbox"].y0 - 1
+            and item["bbox"].x0 >= start["bbox"].x0 - 3
+        ]
+
+    replace_lines_with_justified_textbox(
+        page,
+        between(offer_start, duration_start),
+        font_file,
+        "domain offer",
+        bottom_limit=duration_start["bbox"].y0 - 2,
+    )
+    replace_lines_with_justified_textbox(
+        page,
+        between(duration_start, internship_start),
+        font_file,
+        "program duration",
+        bottom_limit=internship_start["bbox"].y0 - 2,
+    )
+    # Treat the stipend sentence as part of this same paragraph. Do not
+    # manually move its leading word or preserve it as a separate left-aligned
+    # line: the textbox must wrap and justify the complete paragraph naturally.
+    internship_lines = between(internship_start, date_start)
+
+    replace_lines_with_justified_textbox(
+        page,
+        internship_lines,
+        font_file,
+        "internship/stipend",
+        bottom_limit=date_start["bbox"].y0 - 2,
+        rupee_font_file=find_rupee_font(),
+    )
+    replace_lines_with_justified_textbox(
+        page,
+        [date_start, date_end],
+        font_file,
+        "internship dates",
+        bottom_limit=date_end["bbox"].y1 + 8,
+    )
 
 
 # ============================================================
@@ -2285,6 +2482,10 @@ def edit_without_hours(data):
                 data["end_date"],
                 shift_up=shift_up,
             )
+
+        # Apply justified alignment only after all Without Hours dynamic
+        # content and optional-stipend/date positioning are finalized.
+        justify_without_hours_body_paragraphs(page, regular_font)
 
         return doc
 
