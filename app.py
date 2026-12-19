@@ -562,7 +562,7 @@ def insert_rupee_glyph_image(page, font_file, fontsize, paragraph_rect):
 def replace_lines_with_justified_textbox(
     page, lines, font_file, label, bottom_limit=None, rupee_font_file=None
 ):
-    """Redraw one existing Without Hours paragraph with justified alignment."""
+    """Redraw one existing offer-letter paragraph with justified alignment."""
     if len(lines) < 2:
         return
 
@@ -593,7 +593,17 @@ def replace_lines_with_justified_textbox(
         re.sub(r"\s+", " ", str(line["text"])).strip()
         for line in lines
     )
+    # The source template's apostrophe is extracted as '?'. Use the requested
+    # plural form in the internship-experience sentence.
+    paragraph_text = re.sub(
+        r"student[?'’]s(?=\s+internship experience)",
+        "students",
+        paragraph_text,
+        flags=re.IGNORECASE,
+    )
     if label == "internship/stipend":
+        # Use the plural form requested in the internship body copy.
+        paragraph_text = re.sub(r"student[?'’]s(?=\s+knowledge)", "students", paragraph_text, flags=re.IGNORECASE)
         # The original template font maps the rupee glyph to '?'. Restore the
         # actual Unicode currency character before inserting with Segoe UI.
         paragraph_text = re.sub(r"\?\s*(?=\d)", "\u20B9", paragraph_text)
@@ -645,7 +655,13 @@ def replace_lines_with_justified_textbox(
             "template font size; no font reduction was applied."
         )
 
-    if label == "internship/stipend" and rupee_font_file and "stipend up to" in paragraph_text.casefold():
+    stipend_text = paragraph_text.casefold()
+    if (
+        label == "internship/stipend"
+        and rupee_font_file
+        and "stipend" in stipend_text
+        and "up to" in stipend_text
+    ):
         insert_rupee_glyph_image(page, rupee_font_file, original_size, paragraph_rect)
 
 
@@ -1871,6 +1887,10 @@ def edit_with_hours(
             data["end_date"],
         )
 
+        # Apply justification only after every With Hours field has been
+        # replaced, so dynamic values are wrapped as part of their paragraphs.
+        justify_with_hours_body_paragraphs(page, regular_font)
+
         return doc
 
     except Exception:
@@ -1878,6 +1898,61 @@ def edit_with_hours(
         doc.close()
 
         raise
+
+
+def justify_with_hours_body_paragraphs(page, font_file):
+    """Justify the multi-line body paragraphs in the With Hours letter only."""
+    lines = get_text_lines(page)
+
+    def locate(phrase):
+        for item in lines:
+            if phrase in normalize_text(item["text"]).lower():
+                return item
+        raise ValueError(f"Could not locate With Hours paragraph anchor: {phrase}")
+
+    offer_start = locate("has been offered an internship in the field of")
+    credit_start = locate("in order to receive credit")
+    internship_start = locate("this internship includes meaningful tasks")
+    date_start = locate("the duration of the internship program ranges from")
+    date_end = locate("until the student completes the required number of internship hours")
+
+    def between(start, end):
+        return [
+            item for item in lines
+            if item["bbox"].y0 >= start["bbox"].y0 - 1
+            and item["bbox"].y1 <= end["bbox"].y0 - 1
+            and item["bbox"].x0 >= start["bbox"].x0 - 3
+        ]
+
+    replace_lines_with_justified_textbox(
+        page,
+        between(offer_start, credit_start),
+        font_file,
+        "internship offer/duration",
+        bottom_limit=credit_start["bbox"].y0 - 2,
+    )
+    replace_lines_with_justified_textbox(
+        page,
+        between(credit_start, internship_start),
+        font_file,
+        "working hours",
+        bottom_limit=internship_start["bbox"].y0 - 2,
+    )
+    replace_lines_with_justified_textbox(
+        page,
+        between(internship_start, date_start),
+        font_file,
+        "internship/stipend",
+        bottom_limit=date_start["bbox"].y0 - 2,
+        rupee_font_file=find_rupee_font(),
+    )
+    replace_lines_with_justified_textbox(
+        page,
+        [date_start, date_end],
+        font_file,
+        "internship dates",
+        bottom_limit=date_end["bbox"].y1 + 8,
+    )
 
 
 # ============================================================
